@@ -1,0 +1,183 @@
+@import url("roots.css");
+
+.symbols-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px; /* Расстояние между карточками */
+    justify-content: center;
+    align-content: center;
+}
+
+/* CoinPage.css */
+
+.symbol-card {
+    background-color: #d9d9d924;
+    border-radius: 15px;
+    padding: 16px;
+    text-align: center;
+    width: 280px; /* Увеличили ширину карточки (было 150px) */
+    display: flex;
+    gap: 1px;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Стили для мини-графика внутри карточки */
+.symbol-card canvas {
+    width: 100%;
+    height: 120px; /* Задай нужную высоту мини-графику */
+    border-radius: 8px;
+    cursor: pointer; /* Меняем курсор на "руку" для кликабельности */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.symbol-card canvas:hover {
+    transform: scale(1.03); /* Легкое увеличение графика при наведении */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.symbol-card button {
+    cursor: pointer;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #d9d9d914;
+    backdrop-filter: blur(250px) brightness(100%);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: var(--regular-font-family);
+    transition: background-color 0.3s;
+}
+
+
+.symbol-card h3{
+
+    font-family: var(--header-font-family);
+    font-size: var(--header-font-mini);
+    margin: 5px;
+}
+
+.coin-price{
+    font-size: var(--regulal-font);
+    margin: 5px;
+}
+
+
+.symbol-card button:hover {
+    /* background-color: #0056b3; */
+}
+
+.search-n-filter{
+ width: 90%;
+ display: flex;
+ margin: 16px 50px;
+ /* gap: 16px; */
+}
+
+/* #sort-options{
+    background-color: #d9d9d924;
+    border-radius: 15px;
+    padding: 16px;
+    margin: 16px;
+    color: white;
+    border:none;
+    font-family: var(--regular-font-family);
+    font-size: var(--regulal-font);
+} */
+#searchInput{
+    width: 100%;
+    background-color: #d9d9d924;
+    border-radius: 10px;
+    border:none;
+    margin: 13px 5px;
+    padding: 16px;
+    text-align: left;
+}
+
+
+
+#sort-options {
+    background-color: #d9d9d924;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 13px 5px;
+    color: white;
+    border: none;
+    font-family: var(--regular-font-family);
+    font-size: var(--regulal-font);
+    /* appearance: none;  */
+    -webkit-appearance: none; /* Для Safari */
+    /* background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); Стрелочка вниз */
+    background-repeat: no-repeat;
+    background-position: right 10px top 50%;
+    padding-right: 30px; /* Чтобы стрелочка не накладывалась на текст */
+}
+
+#sort-options:hover {
+  outline: none; /* Убирает обводку при фокусе */
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.619);
+}
+
+#sort-options option {
+    background-color: #000000d8; /* Или любой другой темный цвет */
+    color: white;
+    font-family: var(--regular-font-family);
+    font-size: var(--regulal-font);
+    padding: 8px; /* Добавляем отступы внутри option, чтобы текст не прилипал */
+}
+
+/* Затемненный фон поверх всего сайта */
+.modal-overlay {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px); /* Размытие фона под окном */
+    z-index: 9999; /* Гарантированно поверх всего остального */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Этот класс мы будем добавлять через JS, чтобы показать окно */
+.modal-overlay.active {
+    display: flex;
+}
+
+/* Само всплывающее окно */
+.modal-content {
+    background-color: #151515;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 900px; /* Максимальная ширина для огромного графика */
+    position: relative;
+    border: 1px solid #d9d9d924;
+    /* Легкая неоновая подсветка в стиле твоих эллипсов */
+    box-shadow: 0 4px 80px rgba(0, 127, 101, 0.3);
+}
+
+/* Кнопка закрытия "Крестик" */
+.close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal-btn:hover {
+    color: #00fff2;
+}
+
+/* Контейнер для большого графика */
+.large-graph-container canvas {
+    width: 100% !important;
+    height: 450px !important; /* Делаем график высоким */
+}

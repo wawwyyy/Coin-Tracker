@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinTracker</title>
+    <link rel="stylesheet" href="styles/MainPage.css">
+    <link rel="stylesheet" href="styles/MainStyles.css">
+    <link rel="stylesheet" href="styles/ProfilePage.css">
+        <link rel="stylesheet" href="styles/ModalForms.css">
+    <link type="image/x-icon" href="https://png.klev.club/uploads/posts/2024-05/png-klev-club-cmy7-p-moneti-ikonka-png-13.png" rel="shortcut icon">
+    <script src="vendor/vue.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="background"> <!-- Добавляем контейнер фона -->
+            <div class="ellipse"></div>
+            <div class="ellipse-2"></div>
+            <div class="ellipse-3"></div>
+            <div class="ellipse-4"></div>
+        </div>
+        <header>
+            <div class="header-content">
+                <!-- <div class="logo">CoinTracker</div> -->
+                <nav class="buttons">
+                    <!-- <a class="themeToggle">Сменить тему</a> -->
+                    <a href="/public/CoinTracker.html">Назад</a>
+                </nav>
+                <a id="menuToggle" class="menu-button">Меню</a>
+            </div>
+        </header>
+        <aside id="sidebar" class="sidebar">
+            <nav>
+                <a class="themeToggle">Сменить тему</a>
+                <a href="/public/User.html">К аккаунту</a>
+            </nav>
+        </aside>
+        <div id="notifications" class="notifications"></div>
+        <main style="padding-bottom: 125px;">
+            <div class="recovery-section">
+                <div class="content-recovery">
+                    <h2>Смена пароля в CoinTracker</h2>
+                    <form id="RecoveryForm" @submit.prevent="submitRecovery">
+
+                        <label for="password">Пароль</label>
+                        <div class="password-container">
+                            <input :type="isPasswordRecoveryVisible ? 'text' : 'password'" id="RecoveryPassword" required style="background-color: #d9d9d924;">
+                            <a href="#" @click.prevent="togglePasswordRecoveryVisibility" class="eye-link">
+                                <span v-if="isPasswordRecoveryVisible">👁️</span>
+                                <span v-else>👁️‍🗨️</span>
+                            </a>
+                        </div>
+
+                        <label for="password2">Подтвердите пароль</label>
+                        <div class="password-container">
+                            <input :type="isPasswordRecovery2Visible ? 'text' : 'password'" id="RecoveryPassword2" required style="background-color: #d9d9d924;">
+                            <a href="#" @click.prevent="togglePasswordRecovery2Visibility" class="eye-link">
+                                <span v-if="isPasswordRecovery2Visible">👁️</span>
+                                <span v-else>👁️‍🗨️</span>
+                            </a>
+                        </div>
+                        <div style="display: flex; justify-content: center;">
+                            <button class="modal-content button" type="submit">Сменить пароль</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+        <button class="scroll-up" onclick="scrollToTop()"></button>
+        <footer>
+            <p>&copy; 2024 CoinTracker. Все права защищены.</p>
+        </footer>
+    </div>
+    <script src="scripts/scrolltotop.js"></script>
+    <script src="scripts/Recovery.js"></script>
+    <script src="scripts/theme.js"></script>
+</body>
+</html>
