@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinTracker</title>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <link rel="stylesheet" href="styles/MainPage.css">
+    <link rel="stylesheet" href="styles/ModalForms.css">
+
+    <link type="image/x-icon" href="https://png.klev.club/uploads/posts/2024-05/png-klev-club-cmy7-p-moneti-ikonka-png-13.png" rel="shortcut icon">
+    <script src="vendor/vue.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="background"> <!-- Добавляем контейнер фона -->
+            <div class="ellipse-blue"></div>
+            <div class="ellipse-green"></div>
+        </div>
+
+        <div id="notifications" class="notifications"></div>
+
+        <header>
+            <div class="header-content">
+
+
+                <nav class="buttons">
+                    <a href="#" class="nav-link">О нас</a>
+                    <a href="#" class="nav-link" @click.prevent="openLogInModal">Войти в аккаунт</a>
+                    <a href="#" class="nav-link" @click.prevent="openSignUpModal">Зарегистрироваться</a>
+                        </nav>
+                <!-- <a id="menuToggle" class="menu-button">Меню</a> -->
+            </div>
+        </header>
+
+        <div id="notifications" class="notifications"></div>
+        <div v-if="isSignUpModalOpen" class="modal" @mousedown="handleMouseDown" @mouseup="handleMouseUp">
+            <div class="modal-content" @click.stop>
+                <span class="close" @click="closeSignUpModal">&times;</span>
+                <h2>Зарегистрироваться в CoinTracker</h2>
+                <p>С помощью электронной почты</p>
+                <form id="SignUpForm" @submit.prevent="submitSignUpForm">
+                    <label for="login">Логин</label>
+                    <input type="login" id="SignUpLogin" required>
+
+                    <label for="email">Электронная почта</label>
+                    <input type="email" id="SignUpEmail" required>
+
+                    <label for="password">Пароль</label>
+                    <div class="password-container">
+                        <input :type="isPasswordVisible ? 'text' : 'password'" id="SignUpPassword" required>
+                        <a href="#" @click.prevent="togglePasswordVisibility" class="eye-link">
+                            <span v-if="isPasswordVisible">👁️</span>
+                            <span v-else>👁️‍🗨️</span>
+                        </a>
+                    </div>
+
+                    <label for="password">Подтвердите пароль</label>
+                    <div class="password-container">
+                        <input :type="isPassword2Visible ? 'text' : 'password'" id="SignUpPassword2" required>
+                        <a href="#" @click.prevent="togglePassword2Visibility" class="eye-link">
+                            <span v-if="isPassword2Visible">👁️</span>
+                            <span v-else>👁️‍🗨️</span>
+                        </a>
+                    </div>
+
+                    <button type="submit">Зарегистрироваться</button>
+
+                    <a href="#" @click.prevent="openLogInModal">Уже есть аккаунт?</a>
+                </form>
+            </div>
+        </div>
+        <div v-if="isLogInModalOpen" class="modal"@mousedown="handleMouseDown" @mouseup="handleMouseUp">
+            <div class="modal-content" @click.stop>
+                <span class="close" @click="closeLogInModal">&times;</span>
+                <h2>Войти в CoinTracker</h2>
+                <form id="LogInForm" @submit.prevent="submitLogInForm">
+                    <label for="login">Электронная почта/Логин</label>
+                    <input id="LogInEmail" required>
+                    <label for="password">Пароль</label>
+                    <div class="password-container">
+                        <input :type="isPasswordLoginVisible ? 'text' : 'password'" id="LogInPassword" required>
+                        <a href="#" @click.prevent="togglePasswordLoginVisibility" class="eye-link">
+                            <span v-if="isPasswordLoginVisible">👁️</span>
+                            <span v-else>👁️‍🗨️</span>
+                        </a>
+                    </div>
+                    <label style="width:fit-content">
+                        <input type="checkbox" id="rememberMe">
+                        Запомнить меня
+                    </label>
+                    <button type="submit">Войти</button>
+                    <a href="#" @click.prevent="openCapchaModal">Забыли пароль?</a>
+                </form>
+            </div>
+        </div>
+
+        <div v-if="isCapchaModalOpen" class="modal-capcha" @mousedown="handleMouseDown" @mouseup="handleMouseUp">
+            <div class="modal-content" @click.stop>
+                <span class="close" @click="closeCapchaModal">&times;</span>
+                <h2>Пройдите капчу</h2>
+                <form id="CapchaForm" @submit.prevent="submitCapchaForm">
+                    <div id="recaptcha-container"></div>
+                    <button type="submit">Подтвердить</button>
+                </form>
+            </div>
+        </div>
+
+        <div v-if="isRecoveryModalOpen" class="modal-capcha" @mousedown="handleMouseDown" @mouseup="handleMouseUp">
+            <div class="modal-content" @click.stop>
+                <span class="close" @click="closeRecoveryModal">&times;</span>
+                <h2>Восстановление пароля</h2>
+                <form id="RecoveryForm" @submit.prevent="submitRecoveryForm">
+                    <label for="login">Электронная почта</label>
+                    <input id="RecoveryEmail" required>
+                    <button type="submit">Подтвердить</button>
+                </form>
+            </div>
+        </div>
+
+
+        <div class="subtitle">Отслеживай состояние монет вместе с</div>
+        <div class="main-title">COINTRACKER</div>
+
+        <div class="cta-button" @click.prevent="openSignUpModal">
+            <span class="cta-button-text">Создать аккаунт</span>
+            <div class="arrow-icon"></div>
+        </div>
+
+
+
+    </div>
+    <script src="scripts/CoinTracker.js"></script>
+</body>
+</html>
