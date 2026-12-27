@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinTracker</title>
+    <link rel="stylesheet" href="styles/MainStyles.css">
+    <link rel="stylesheet" href="styles/ProfilePage.css">
+    <link type="image/x-icon" href="https://png.klev.club/uploads/posts/2024-05/png-klev-club-cmy7-p-moneti-ikonka-png-13.png" rel="shortcut icon">
+    <script src="vendor/vue.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="background"> <!-- Добавляем контейнер фона -->
+            <div class="ellipse"></div>
+            <div class="ellipse-2"></div>
+            <div class="ellipse-3"></div>
+            <div class="ellipse-4"></div>
+        </div>
+        <header>
+            <div class="header-content">
+                <!-- <div class="logo">CoinTracker</div> -->
+                <nav class="buttons">
+                    <!-- <a class="themeToggle">Сменить тему</a> -->
+                    <a href="/public/User.html">Монеты</a>
+                    <a style= "display:none" id="adminPanelLink" href="/public/Admin.html">Панель администратора</a>
+                </nav>
+                <a id="menuToggle" class="menu-button">Меню</a>
+            </div>
+        </header>
+
+        <aside id="sidebar" class="sidebar">
+            <nav>
+                <a class="themeToggle">Сменить тему</a>
+                <a href="/public/User.html">К аккаунту</a>
+            </nav>
+        </aside>
+        <div id="notifications" class="notifications"></div>
+        <main style="padding-bottom: 125px;">
+            <div class="recovery-section"> <!-- модалка -->
+                <div class="content-recovery"> <!-- тушка -->
+                    <div class="heading">Аккаунт</div>
+                    <form id="TgIdForm" @submit.prevent="submitTgId">
+                        <label for="login">Логин:</label>
+                        <input type="text" id="login" readonly>
+
+                        <label for="email">Почта:</label>
+                        <input type="email" id="email" readonly>
+
+                        <label for="telegram_id">Telegram ID:</label>
+                        <div class="input-wrapper"> <!--  Добавлена обёртка  -->
+                            <input type="text" id="telegram_id" inputmode="numeric" autocomplete="off" required>
+                            <button type="submit">Получить код</button>
+                        </div>
+
+                        <div id="verification"><label for="tgcode">Одноразовый код из Telegram</label>
+                        <input type="password" id="tgcode" maxlength="32" autocomplete="one-time-code">
+                        <button type="button" @click="confirmTg">Подтвердить привязку</button></div>
+<p id="bindingStatus" role="status" aria-live="polite"></p>
+                        <div class="giveID">
+                            <div >Получите ID командой /getmyid</div>
+                            <a href="https://t.me/CoinTrackerV2Bot">в чате @CoinTrackerV2Bot</a>
+                        </div>
+                    </form>
+
+
+                </div>
+            </div>
+        </main>
+        <!-- <button class="scroll-up" onclick="scrollToTop()"></button> -->
+        <footer>
+            <p>&copy; 2024 CoinTracker. Все права защищены.</p>
+        </footer>
+    </div>
+    <script src="scripts/scrolltotop.js"></script>
+    <script src="scripts/Profile.js"></script>
+    <script src="scripts/theme.js"></script>
+</body>
+</html>

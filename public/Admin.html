@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinTracker</title>
+    <link rel="stylesheet" href="styles/MainPage.css">
+    <link rel="stylesheet" href="styles/MainStyles.css">
+    <link rel="stylesheet" href="styles/ProfilePage.css">
+        <link rel="stylesheet" href="styles/ModalForms.css">
+    <link type="image/x-icon" href="https://png.klev.club/uploads/posts/2024-05/png-klev-club-cmy7-p-moneti-ikonka-png-13.png" rel="shortcut icon">
+    <script src="vendor/vue.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="background"> <!-- Добавляем контейнер фона -->
+            <div class="ellipse"></div>
+            <div class="ellipse-2"></div>
+            <div class="ellipse-3"></div>
+            <div class="ellipse-4"></div>
+        </div>
+        <header>
+            <div class="header-content">
+                <!-- <div class="logo">CoinTracker</div> -->
+                <nav class="buttons">
+                    <!-- <a class="themeToggle">Сменить тему</a> -->
+                    <a href="/public/User.html">Монеты</a>
+                    <a href="/public/Profile.html">Профиль</a>
+                </nav>
+                <a id="menuToggle" class="menu-button">Меню</a>
+            </div>
+        </header>
+
+        <aside id="sidebar" class="sidebar">
+            <nav>
+                <a class="themeToggle">Сменить тему</a>
+                <a href="/public/User.html">К аккаунту</a>
+            </nav>
+        </aside>
+        <div id="notifications" class="notifications"></div>
+        <main style="padding-bottom: 125px;">
+            <div class="recovery-section">
+                <div class="content-recovery" style="display: grid; justify-content: center">
+                    <button class ="modal-content button" style="font-size: 20px;"id = "showAdminButtons" @click="openBlockModal">Заблокировать пользователя</button>
+                    <button class ="modal-content button" style="font-size: 20px;"id ="showAdminButtons2" @click="openUnBlockModal">Разблокировать пользователя</button>
+                    <button class ="modal-content button" style="font-size: 20px;"id ="showSuperAdminButtons" @click="openAdminModal">Добавить админа</button>
+                    <button class ="modal-content button" style="font-size: 20px;"id = "showSuperAdminButtons2" @click="openUnAdminModal">Удалить админа</button>
+                </div>
+            </div>
+
+            <div v-if="isBlockModalOpen" class="modal" @mousedown="handleMouseDown" @mouseup="handleMouseUp">
+                <div class="modal-content" @click.stop>
+                    <span class="close" @click="closeBlockModal">&times;</span>
+                    <h2>Заблокировать пользователя</h2>
+                    <form id="BlockForm" @submit.prevent="submitBlockForm" style="display: grid;">
+                        <div for="login">Электронная почта или логин</div>
+                        <input id="BlockEmailLogin" required>
+                        <div>Причина блокировки</div>
+                        <input id="BanReason" required>
+                        <button type="submit">Подтвердить</button>
+                    </form>
+                </div>
+            </div>
+            <div v-if="isUnBlockModalOpen" class="modal" @mousedown="handleMouseDown" @mouseup="handleMouseUp">
+                <div class="modal-content" @click.stop>
+                    <span class="close" @click="closeUnBlockModal">&times;</span>
+                    <h2>Разблокировать пользователя</h2>
+                    <form id="UnBlockForm" @submit.prevent="submitUnBlockForm" style="display: grid;">
+                        <div for="login">Электронная почта или логин</div>
+                        <input id="UnBlockEmailLogin" required>
+                        <div>Причина разблокировки</div>
+                        <input id="UnBanReason" required>
+                        <button type="submit">Подтвердить</button>
+                    </form>
+                </div>
+            </div>
+
+            <div v-if="isAdminModalOpen" class="modal" @mousedown="handleMouseDown" @mouseup="handleMouseUp">
+                <div class="modal-content" @click.stop>
+                    <span class="close" @click="closeAdminModal">&times;</span>
+                    <h2>Добавить админа</h2>
+                    <form id="AdminForm" @submit.prevent="submitAdminForm" style="display: grid;">
+                        <div for="login">Электронная почта или логин</div>
+                        <input id="AdminEmailLogin" required>
+                        <div>Причина добавления админа</div>
+                        <input id="AdminAddReason" required>
+                        <button type="submit">Подтвердить</button>
+                    </form>
+                </div>
+            </div>
+
+            <div v-if="isUnAdminModalOpen" class="modal" @mousedown="handleMouseDown" @mouseup="handleMouseUp">
+                <div class="modal-content" @click.stop>
+                    <span class="close" @click="closeUnAdminModal">&times;</span>
+                    <h2>Удалить админа</h2>
+                    <form id="UnAdminForm" @submit.prevent="submitUnAdminForm" style="display: grid;">
+                        <div for="login">Электронная почта или логин</div>
+                        <input id="UnAdminEmailLogin" required>
+                        <div>Причина удаления админа</div>
+                        <input id="AdminRemoveReason" required>
+                        <button type="submit">Подтвердить</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+        <button class="scroll-up" onclick="scrollToTop()"></button>
+
+        <footer>
+            <p>&copy; 2024 CoinTracker. Все права защищены.</p>
+        </footer>
+    </div>
+    <script src="scripts/scrolltotop.js"></script>
+    <script src="scripts/Admin.js"></script>
+    <script src="scripts/theme.js"></script>
+</body>
+</html>

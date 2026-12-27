@@ -1,0 +1,198 @@
+@import url("roots.css");
+
+.screen {
+    display: flex;
+    flex-direction: column; /* Изменяем на column, чтобы элементы располагались вертикально */
+    min-height: 100vh; /* Занимаем всю высоту экрана */
+    width: 100%;
+    align-items: center; /* Центрируем по горизонтали */
+    justify-content: flex-start; /* Выравниваем по верхнему краю */
+}
+
+#app {
+    width: 100%; /* Занимает всю ширину экрана */
+    max-width: 1920px; /* Максимальная ширина контента */
+    height: 100%; /* Устанавливаем высоту 100%, чтобы занять всю доступную высоту */
+    position: relative; /* Для позиционирования дочерних элементов */
+    box-sizing: border-box; /* Учитываем padding и border в ширине и высоте */
+}
+
+
+
+
+.recovery-section {
+    /* Стили для модального окна */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 808px;
+    height: 642px;
+    background-color: #d9d9d924;
+    border-radius: 15px;
+    margin: 20px auto; /* Центрируем по горизонтали и добавляем отступ сверху/снизу */
+}
+
+.content-recovery {
+    /* Стили для содержимого модального окна */
+    width: 637px;
+    height: 480px;
+}
+.heading{
+
+    width: 626px;
+    /* top: 0;
+    left: 0; */
+    font-family: "Unbounded-ExtraBold", Helvetica;
+    font-weight: 800;
+    color: #ffffff;
+    font-size: 58px;
+    line-height: 58px;
+    /* position: absolute; */
+    letter-spacing: 0;
+
+}
+form#TgIdForm {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0px;
+    margin: 1px;
+}
+
+form#TgIdForm label {
+    margin-bottom: 5px;
+}
+input{
+    border: none;
+}
+
+.giveID{
+
+    display: flex;
+     align-items:center;
+    /* justify-content: center; */
+}
+
+/* Обёртка для поля ввода и кнопки */
+.input-wrapper {
+    position: relative; /* Чтобы кнопка могла быть абсолютно позиционирована */
+    margin-bottom: 15px; /* Отступ между полями */
+    display: flex; /* используем flexbox для выравнивания по вертикали */
+    align-items: center; /* выравниваем по вертикали */
+}
+
+form#TgIdForm input[type="text"] {
+    padding: 8px;
+
+    border-radius: 5px;
+    background-color: #d9d9d924;
+    color: white;
+    width: 100%; /* Поле ввода занимает всю ширину обёртки */
+    padding-right: 120px; /* Освобождаем место для кнопки */
+    box-sizing: border-box; /* Учитываем padding и border в ширине */
+}
+
+form#TgIdForm button[type="submit"] {
+    position: absolute; /* Абсолютно позиционируем кнопку внутри обёртки */
+    top: 50%; /* Выравниваем кнопку по вертикали */
+    right: 5px; /* Прижимаем кнопку к правому краю */
+    transform: translateY(-50%); /* Центрируем кнопку по вертикали */
+    background-color: rgba(217, 217, 217, 0.14);
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap; /* Чтобы текст кнопки не переносился на новую строку */
+}
+
+form#TgIdForm input[type="email"],
+form#TgIdForm input[type="text"][readonly] {
+    /* стили для email и readonly input */
+    padding: 8px;
+
+    border-radius: 5px;
+    background-color: #d9d9d924;
+    color: white;
+    width: 100%; /* Поле ввода занимает всю ширину обёртки */
+    box-sizing: border-box; /* Учитываем padding и border в ширине */
+    margin-bottom: 15px;
+}
+
+form#TgIdForm input[type="email"] {
+    padding-right: 120px;
+}
+
+
+
+/* Scroll-up button */
+.scroll-up {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: rgba(217, 217, 217, 0.14);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--regular-font);
+}
+
+/* Footer */
+footer {
+    background-color: rgba(217, 217, 217, 0.14);
+    text-align: center;
+    padding: 10px;
+    border-radius: 15px;
+    margin-top: 20px; /* Добавляем отступ сверху */
+    width: 100%; /* Занимаем всю ширину */
+    box-sizing: border-box; /* Учитываем padding в ширине */
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav.buttons {
+        margin-top: 10px;
+    }
+
+    nav.buttons a {
+        display: block;
+        margin: 5px 0;
+    }
+
+    #menuToggle {
+        display: block; /* Показываем кнопку меню */
+    }
+
+    aside#sidebar {
+        display: block; /* Показывать сайдбар на мобильных */
+        width: 100%; /* На всю ширину */
+        margin-bottom: 20px;
+    }
+    .recovery-section{
+        width: 90%;
+    }
+}
+
+#telegram_id:not([readonly]) { -webkit-text-security: disc; }
+#verification input, #verification button {
+ width:100%; padding:11px; border:0; border-radius:7px; color:white;
+ box-sizing:border-box; margin-top:7px; background:#ffffff20;
+}
+#verification button {cursor:pointer;background:#087561;font-weight:600;}
+#bindingStatus {line-height:1.45;color:#ccf7ec;}
+#bindingStatus.error {color:#ffd0c7;}
+.giveID {gap:6px; flex-wrap:wrap;}
+.giveID a {color:#acf3e0;}
+.recovery-section {width:min(808px,96%); height:auto; padding:48px 0;}
+.content-recovery {width:min(637px,90%); height:auto;}
+.heading {width:100%;font-size:clamp(30px,6vw,58px);}

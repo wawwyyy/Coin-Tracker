@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoinTracker</title>
+
+    <link rel="stylesheet" href="styles/MainStyles.css">
+    <link rel="stylesheet" href="styles/CoinsPage.css">
+    <link rel="stylesheet" href="styles/ModalForms.css">
+    <link rel="stylesheet" href="styles/Gemini.css">
+
+    <link type="image/x-icon" href="https://png.klev.club/uploads/posts/2024-05/png-klev-club-cmy7-p-moneti-ikonka-png-13.png" rel="shortcut icon">
+    <script src="vendor/vue.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="background"> <!-- Добавляем контейнер фона -->
+            <div class="ellipse"></div>
+            <div class="ellipse-2"></div>
+            <div class="ellipse-3"></div>
+            <div class="ellipse-4"></div>
+        </div>
+        <header>
+            <div class="header-content">
+
+
+                <nav class="buttons">
+                    <!-- <a class="themeToggle">Сменить тему</a> -->
+                    <a href="#" @click.prevent="openExitModal">Выход</a>
+                    <a href="/public/Profile.html">Профиль</a>
+                    <a style= "display:none" id="adminPanelLink" href="/public/Admin.html">Панель администратора</a>
+                </nav>
+                <a id="menuToggle" class="menu-button">Меню</a>
+            </div>
+        </header>
+
+        <aside id="sidebar" class="sidebar">
+            <nav>
+                <a class="themeToggle">Сменить тему</a>
+                <a href="#" @click.prevent="openExitModal">Выход</a>
+                <a href="/public/Profile.html">Профиль</a>
+                <a id="adminPanelLink2" href="/public/Admin.html">Панель администратора</a>
+            </nav>
+        </aside>
+        <div id="notifications" class="notifications"></div>
+        <main>
+
+
+
+
+            <div class="warning-message" id="warningMessage">
+                Чтобы сохранять монеты, укажите Telegram ID в профиле.
+            </div>
+
+            <div class="search-n-filter">
+                <select id="sort-options" onchange="sortCoins(value)">
+                    <option value="alphabetical" selected>Сначала сохранённые</option>
+                    <option value="price-desc">Сначала дорогие</option>
+                    <option value="price-asc">Сначала дешёвые</option>
+                    <option value="volatility-desc">По волатильности (самые активные)</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="Поиск монет..." />
+            </div>
+
+
+
+            <div id="symbols-container" class="symbols-container"></div>
+
+            <div v-if="isExitModalOpen" class="modal" @mousedown="handleMouseDown" @mouseup="handleMouseUp">
+                <div class="modal-content" @click.stop>
+                    <span class="close" @click="closeExitModal">&times;</span>
+                    <h2>Выход</h2>
+                    <form id="ExitForm" @submit.prevent="submitExitForm" style="text-align: center;">
+                        <p>Вы действительно хотите выйти?</p>
+                        <button type="submit">Подтвердить</button>
+                    </form>
+                </div>
+            </div>
+
+            <button @click="toggleChatbot" class="chatbot-toggle-button" v-show="!isChatbotVisible">Чат с ботом</button>
+
+            <div id="chatbot" class="chatbot" v-show="isChatbotVisible">
+                <div class="chatbot-header">
+                    <h2>Чат с ботом</h2>
+                    <span class="close" @click="toggleChatbot">&times;</span>
+                </div>
+                <div class="chatbot-messages" ref="messages">
+                    <div v-for="message in messages" :key="message.id" :class="{'user-message': message.user, 'bot-message': !message.user}">
+                        {{ message.text }}
+                    </div>
+                </div>
+                <div class="chatbot-input">
+                    <input type="text" v-model="userInput" @keyup.enter="sendMessage" placeholder="Введите сообщение..."/>
+                    <button class="send-button" style="padding: 12px 10px;" @click="sendMessage">>></button>
+                </div>
+            </div>
+            <div class="modal-overlay" id="graphModal">
+                <div class="modal-content">
+                    <button class="close-modal-btn" id="closeModal">&times;</button>
+                    <h2 id="modalCoinTitle" style="text-align: center; margin-top: 0;">Название монеты</h2>
+                    <div class="large-graph-container">
+                        <canvas id="largeGraphCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <button class="scroll-up" onclick="scrollToTop()"></button>
+        <footer>
+            <p>&copy; 2024 CoinTracker. Все права защищены.</p>
+        </footer>
+    </div>
+    <script src="scripts/scrolltotop.js"></script>
+    <script src="scripts/User.js"></script>
+    <script src="scripts/theme.js"></script>
+    <script src="vendor/chart.js"></script>
+</body>
+</html>
